@@ -1,136 +1,60 @@
-# 🐠 Aqua Manager
+# Aqua Manager
 
-> Симулятор аквариумного бизнеса на Windows Forms (C#)
+**English** · [Русский](README.ru.md) · [Download for Windows](https://github.com/trydov1k/Aqua-Manager/releases/latest/download/AquaManager.exe) · [All releases](https://github.com/trydov1k/Aqua-Manager/releases)
 
----
+One tank, one guppy and **150 coins**. Buy a goldfish now and you’ll have nothing left for food until the first payout. Pick two swordtails instead and you’ll have 10 coins to spare. How would you start?
 
-## 📖 Описание
+Aqua Manager is an aquarium management game I built with C# and Windows Forms as my final project for a course on the fundamentals of C# programming.
 
-**Aqua Manager** — это игра-симулятор, в которой вы управляете собственным аквариумным бизнесом.
-Покупайте рыбок, давайте им имена, следите за чистотой воды и уровнем голода — и зарабатывайте монеты на процветающем деле.
+## Getting started
 
----
+Download [AquaManager.exe](https://github.com/trydov1k/Aqua-Manager/releases/latest/download/AquaManager.exe) and run it on Windows 10 or 11. The release includes the runtime. The game interface is in Russian. Press **F1** to open the tutorial.
 
-## 🎮 Геймплей
+## Fish and income
 
-Вы начинаете с одним небольшим аквариумом и парой рыбок. Ваша задача — развивать бизнес:
+Fish in all your tanks earn coins every **20 seconds**. More expensive fish earn more, but they also get hungry faster.
 
-- **Покупайте рыбок** разных видов — у каждого вида своя цена и доход
-- **Кормите питомцев** — голодные рыбки погибают и перестают приносить доход
-- **Следите за водой** — загрязнённая вода опасна для рыбок; при сильном загрязнении рыбки стрессуют и начинают голодавть в два раза сильнее, а если чистота упадет до нуля, то все рыбки умрут
-- **Расширяйте бизнес** — покупайте новые аквариумы и заполняйте их рыбками
-- **Зарабатывайте монеты** — пассивный доход начисляется автоматически каждые 30 секунд
+| Species | Price | Coins per 20 seconds |
+| --- | ---: | ---: |
+| <img src="AquaManager/AquaManager.Presentation/Resources/Fish/Guppy.png" width="48" alt=""> Guppy | 40 | 5 |
+| <img src="AquaManager/AquaManager.Presentation/Resources/Fish/SwordsMan.png" width="48" alt=""> Swordtail | 70 | 8 |
+| <img src="AquaManager/AquaManager.Presentation/Resources/Fish/Angelfish.png" width="48" alt=""> Angelfish | 100 | 12 |
+| <img src="AquaManager/AquaManager.Presentation/Resources/Fish/Goldfish.png" width="48" alt=""> Goldfish | 150 | 20 |
 
----
+Each tank holds up to six fish. Feeding costs **5 coins per fish** and a water change costs **30 coins**. In dirty water, fish get hungry twice as fast. If cleanliness reaches zero, every fish in that tank dies.
 
-## 🕹️ Управление
+Name new fish and tanks in the shop. Remember to check on your other tanks as you expand. Fish keep getting hungry even when you’re looking at a different tank.
 
-| Действие | Способ |
-|---|---|
-| Покормить всех рыбок | Кнопка «Покормить всех» |
-| Покормить одну рыбку | Кнопка «Режим кормления» + Клик на рыбку |
-| Сменить воду | Кнопка «Сменить воду» |
-| Открыть магазин | Кнопка «Магазин» |
-| Открыть меню | Кнопка «Меню» или `Escape` |
-| Открыть обучение | `F1` или из меню |
-| Сменить аквариум | Нажать на название текущего акварима + выбрать нужный|
+## Controls
 
----
+| Keys | Action |
+| --- | --- |
+| ← / → · A / D | Switch tanks |
+| Q | Feed all fish in the current tank |
+| E | Enter feeding mode |
+| R | Enter removal mode |
+| 1–6 | Select a fish in the active mode |
+| F | Change the water |
+| Space | Open the shop |
+| Esc | Open the menu |
+| F1 | Replay the tutorial |
 
-## 🏪 Магазин
+Use the menu to save your game in a named slot, load an earlier save or delete a slot.
 
-В магазине доступны:
+## Build and test
 
-- **Рыбки** — разные виды с разной ценой и пассивным доходом. При покупке можно дать рыбке имя
-- **Аквариумы** — расширяют вместимость бизнеса. При покупке можно дать аквариуму имя
+To build from source, use Windows and the .NET 10 SDK. Run these commands from the repository root.
 
----
-
-## 💾 Сохранения
-
-Игра поддерживает **несколько именованных слотов сохранения**. Каждое сохранение хранится отдельным файлом.
-
-Возможности системы сохранений:
-
-- Создавать сохранения с произвольным названием
-- Загружать любое из сохранений
-- Удалять ненужные слоты
-<!-- - **Автосохранение** — игра автоматически сохраняется каждые 5 минут в слот «Автосохранение» -->
-
----
-
-## 🚀 Запуск
-
-### Требования
-
-- Windows 10 / 11
-- .NET 10.0
-
-### Сборка из исходников
-
-#### Запуск через .exe файл
-- Зайдите на вкладку [Releases](https://github.com/trydov1k/Aqua-Manager/releases)
-- Выберите последнюю версию игры (будет пометка Latest)
-- Разверните папку Assets
-- Скачайте файл AquaManager.exe
-- Запустите файл AquaManager.exe
-
-#### Запуск через компилятор (например Visual Studio)
-```bash
-git clone https://github.com/trydov1k/Aqua-Manager.git
-cd Aqua-Manager
-dotnet build
-dotnet run --project AquaManager
+```sh
+dotnet build AquaManager/AquaManager.slnx
+dotnet test AquaManager/AquaManager.Tests
+dotnet run --project AquaManager/AquaManager.Presentation
 ```
 
----
+- [AquaManager.Domain](AquaManager/AquaManager.Domain) — game rules, income calculations and JSON saves.
+- [AquaManager.Presentation](AquaManager/AquaManager.Presentation) — Windows Forms UI, fish movement and controls.
+- [AquaManager.Tests](AquaManager/AquaManager.Tests) — NUnit tests for the game logic and UI models.
 
-## 📁 Структура проекта
+[Original design notes](Analitic.md) · [Development plan](Plans.md) (both in Russian)
 
-```
-AquaManager.sln
-│
-├── AquaManager.Domain (Class Library)
-│   ├── Constants/           – статические конфигурационные данные
-│   ├── Enums/              – перечисления (типы рыб)
-│   ├── Factories/          – фабрики для создания объектов
-│   ├── Interfaces/         – контракты для слабой связности
-│   ├── Models/             – доменные модели (сущности)
-│   ├── Services/           – бизнес-логика (GameEngine, IncomeService, SaveLoadService)
-│   └── Properties/         – служебные ресурсы
-│
-├── AquaManager.Presentation (Windows Forms App)
-│   ├── Controls/           – пользовательские контролы (FishControl, ShopItemControl)
-│   ├── Enums/              - enum для использования в формах
-│   ├── Extensions/         – методы-расширения для удобства
-│   ├── Forms/              – UI формы (MainForm, ShopForm, AquariumNameForm)
-│   ├── Models/             – вспомогательные модели для UI (SwimmingFish)
-│   ├── Resources/          – изображения рыбок и фонов
-│   ├── Properties/         – служебные ресурсы
-│   └── Program.cs          – точка входа в приложение
-│
-└── AquaManager.Tests
-    ├── DomainTests/        - тесты доменных моделей
-    └── PresentationTests/  - тесты моделей из Presentation
-```
-
----
-
-## 📄 Документация
-
-- [Аналитика проекта](Analitic.md) — анализ предметной области и требований
-- [План реализации проекта](Plans.md) — план разработки и список задач
-
----
-
-## 🛠️ Технологии
-
-- **C# / .NET** — основной язык
-- **Windows Forms** — графический интерфейс
-- **System.Text.Json** — сериализация сохранений
-- **System.Timers.Timer** — игровые таймеры
-
----
-
-## ❗Владелец продукта и разработчик игры:
-[Максим Дмитрий (trydov1k)](https://github.com/trydov1k)
+Created by · [trydov1k](https://github.com/trydov1k)
